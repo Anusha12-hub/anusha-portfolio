@@ -626,8 +626,9 @@
   .intro .row {
     gap: 10px;
   }
-  .intro .quick {
+  .hero-links {
     margin-top: 6px;
+    gap: 8px;
   }
   .intro .btn {
     min-height: 44px;
@@ -805,7 +806,6 @@ footer .profiles {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  vertical-align: middle;
 }
 .profile-icon:hover {
   transform: translateY(-2px);
@@ -828,7 +828,6 @@ footer .profiles {
     display: block;
   }
   .intro .quick {
-    margin-right: 8px;
     font-size: 12px;
   }
   .strip small {

@@ -293,8 +293,14 @@ p {
   font-weight: 550;
   color: var(--ink);
 }
-.quick {
+.hero-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
   margin-top: 22px;
+}
+.quick {
   color: var(--text);
 }
 .quick svg,
@@ -860,9 +866,6 @@ dialog input {
     width: 100%;
     justify-content: start;
     padding: 10px 0;
-  }
-  .quick {
-    margin-top: 8px;
   }
 }
 @media (max-width: 390px) {

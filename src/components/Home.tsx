@@ -113,48 +113,52 @@ function Hero() {
               Contact Me <ArrowRight />
             </a>
           </div>
-          {p.github && (
-            <a
-              className="quick mr-4 profile-icon"
-              target="_blank"
-              rel="noopener noreferrer"
-              href={p.github}
-              aria-label="GitHub"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
+          <div className="hero-links">
+            {p.github && (
+              <a
+                className="quick profile-icon"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={p.github}
+                aria-label="GitHub"
               >
-                <path d="M9 21v-4c-4 0-7-2-7-7 0-2 1-3 2-4L4 2l5 2h6l5-2v4c1 1 2 2 2 4 0 5-3 7-7 7v4M9 20c-5 1-4-3-7-3" />
-              </svg>
-            </a>
-          )}
-          {p.linkedin && (
-            <a
-              className="quick mr-4 profile-icon"
-              target="_blank"
-              rel="noopener noreferrer"
-              href={p.linkedin}
-              aria-label="LinkedIn"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M9 21v-4c-4 0-7-2-7-7 0-2 1-3 2-4L4 2l5 2h6l5-2v4c1 1 2 2 2 4 0 5-3 7-7 7v4M9 20c-5 1-4-3-7-3" />
+                </svg>
+              </a>
+            )}
+            {p.linkedin && (
+              <a
+                className="quick profile-icon"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={p.linkedin}
+                aria-label="LinkedIn"
               >
-                <circle cx="5" cy="5" r="2" />
-                <path d="M3 9h4v12H3zm7 0h4v2q6-6 8 1v9h-4v-7q-2-4-4 0v7h-4z" />
-              </svg>
-            </a>
-          )}
-          <Link className="quick" href="/recruiter">
-            <BriefcaseBusiness /> Recruiter quick view <ChevronRight />
-          </Link>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <circle cx="5" cy="5" r="2" />
+                  <path d="M3 9h4v12H3zm7 0h4v2q6-6 8 1v9h-4v-7q-2-4-4 0v7h-4z" />
+                </svg>
+              </a>
+            )}
+            <Link className="quick" href="/recruiter">
+              <BriefcaseBusiness />
+              <span>Recruiter quick view</span>
+              <ChevronRight />
+            </Link>
+          </div>
         </div>
         <Diagram />
       </div>
