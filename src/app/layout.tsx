@@ -21,9 +21,20 @@ import { profile as p } from "@/data/portfolio";
 import Nav from "@/components/Nav";
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: { default: p.name + " | " + p.headline, template: "%s | " + p.name },
-  description: p.summary,
-  openGraph: { title: p.display + " portfolio", description: p.headline },
+  title: { default: p.seoTitle, template: "%s | " + p.name },
+  description: p.description,
+  keywords: [
+    "Software Engineer",
+    "Java Developer",
+    "Full Stack Developer",
+    "Computer Science Engineering",
+    "Spring Boot",
+    "React",
+    "Software Development",
+    "Backend Development",
+    "Developer Portfolio",
+  ],
+  openGraph: { title: p.seoTitle, description: p.description },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

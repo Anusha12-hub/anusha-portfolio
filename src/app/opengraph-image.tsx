@@ -19,6 +19,7 @@ export default function Image() {
       <div style={{ color: "#30283E", fontSize: 40, marginTop: 30 }}>
         {profile.headline}
       </div>
+      <div style={{ fontSize: 34, marginTop: 18 }}>{profile.sub}</div>
     </div>,
   );
 }

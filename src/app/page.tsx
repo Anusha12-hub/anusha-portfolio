@@ -13,6 +13,8 @@ export default function Page() {
           name: p.name,
           alternateName: p.display,
           description: p.summary,
+          jobTitle: p.headline,
+          sameAs: [p.github, p.linkedin].filter(Boolean),
           email: p.email,
           knowsAbout: p.interests.split(", "),
         })}

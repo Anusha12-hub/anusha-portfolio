@@ -13,16 +13,8 @@ import {
   ArrowUpRight,
   MessageCircle,
 } from "lucide-react";
+import { sections } from "@/data/portfolio";
 const Tools = dynamic(() => import("./Tools"));
-const sections = [
-  "Home",
-  "About",
-  "Certifications",
-  "Projects",
-  "Skills",
-  "Experience",
-  "Contact",
-];
 export default function Nav() {
   const [tool, open] = useState(""),
     [menu, toggle] = useState(false),

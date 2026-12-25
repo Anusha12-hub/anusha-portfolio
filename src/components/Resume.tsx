@@ -32,6 +32,7 @@ export default function Resume({ quick = false }: { quick?: boolean }) {
       <h1>{p.name}</h1>
       {quick && <Profiles />}
       <b>{p.headline}</b>
+      <div>{p.sub}</div>
       <p>
         <a href={"mailto:" + p.email}>{p.email}</a> · {p.location} {p.phone}
       </p>
@@ -42,18 +43,13 @@ export default function Resume({ quick = false }: { quick?: boolean }) {
           <b>{g}</b> · {t} · {l} · {d}
         </p>
       ))}
-      <h3>ServiceNow certifications</h3>
-      {certs.map((c) => (
-        <div key={c.code}>
-          <b>{c.code}</b> · {c.title} · {c.category}
-        </div>
-      ))}
       <h3>Technical skills</h3>
       {quick
-        ? skills
-            .slice(0, 2)
-            .map((x) => x[2])
-            .join(", ")
+        ? Array.from(
+            new Set(
+              skills.slice(0, 5).flatMap(([, , items]) => items.split(", ")),
+            ),
+          ).join(", ")
         : skills.map(([t, k, s]) => (
             <div key={t}>
               <b>{t}</b> ({k}) · {s}
@@ -63,7 +59,9 @@ export default function Resume({ quick = false }: { quick?: boolean }) {
       {projects.map((x) => (
         <p key={x.name}>
           <Link href={"/projects/" + x.slug}>{x.name} ↗</Link> ·{" "}
-          {quick ? x.title : x.solution}
+          {quick
+            ? x.title + " · " + x.tech.split(", ").slice(0, 4).join(", ")
+            : x.solution}
           {quick && <Resources project={x} />}
         </p>
       ))}
@@ -73,9 +71,15 @@ export default function Resume({ quick = false }: { quick?: boolean }) {
           {group.map(([n, r, t]) => (
             <p key={n}>
               <b>{n}</b> · {r}
-              {!quick && " — " + t}
+              {(!quick || r === "InternPe") && " — " + t}
             </p>
           ))}
+        </div>
+      ))}
+      <h3>ServiceNow certifications</h3>
+      {certs.map((c) => (
+        <div key={c.code}>
+          <b>{c.code}</b> · {c.title} · {c.category}
         </div>
       ))}
     </main>

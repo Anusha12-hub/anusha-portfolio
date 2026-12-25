@@ -14,18 +14,27 @@ const project = (i: number): Answer => [
   "/projects/" + projects[i].slug,
 ];
 export const answers: Record<string, Answer> = {
-  whoami: [p.name + " · " + p.headline, "/#home"],
+  whoami: [p.name + " · " + p.headline + " · " + p.sub, "/#home"],
   about: [p.summary, "/#about"],
-  skills: [skills.map((s) => s[2]).join(" · "), "/#skills"],
+  skills: [
+    skills
+      .map(([title, level, items]) => title + " (" + level + ") — " + items)
+      .join(" · "),
+    "/#skills",
+  ],
   certifications: [
     certs
-      .map((c) => c.code + " — " + c.title + " (" + c.category + ")")
+      .map(
+        (c) =>
+          c.issuer + " " + c.code + " — " + c.title + " (" + c.category + ")",
+      )
       .join(" · "),
     "/#certifications",
   ],
-  servicenow: [experience[0][2], "/#experience"],
+  languages: [skills[0][2], "/#skills"],
+  servicenow: [experience[1].join(" · "), "/#experience"],
   java: [
-    skills[2][2] +
+    skills[1][2] +
       ". In QueueLess, Anusha uses Java and Spring Boot for queue management.",
     "/projects/" + projects[0].slug,
   ],
@@ -35,11 +44,11 @@ export const answers: Record<string, Answer> = {
   ],
   queueless: project(0),
   lostfound: project(1),
-  education: [education[0].join(" · "), "/#experience"],
-  experience: [experience[1].join(" · "), "/#experience"],
+  education: [education[0].join(" · "), "/#education"],
+  experience: [experience[0].join(" · "), "/#experience"],
   leadership: [
     leadership.map((x) => x.slice(0, 2).join(" — ")).join(" · "),
-    "/#experience",
+    "/#leadership",
   ],
   contact: [p.email + (p.phone ? " · " + p.phone : ""), "/#contact"],
   resume: ["View and print " + p.display + "’s resume.", "/resume"],
@@ -68,7 +77,7 @@ const intents: [RegExp, string][] = [
   [/resume|\bcv\b/, "resume"],
   [/linkedin|linked in/, "linkedin"],
   [/campus|lost|\bfound\b|servicenow project/, "lostfound"],
-  [/repo|source code|queue.*github|github.*queue/, "source"],
+  [/\brepo\b|repository|source code|queue.*github|github.*queue/, "source"],
   [
     /live demo|deployment|deployed|queue.*(live|website|demo)|demo.*queue/,
     "demo",
@@ -88,8 +97,9 @@ const intents: [RegExp, string][] = [
   [/\bjava\b|spring/, "java"],
   [/servicenow|service now/, "servicenow"],
   [/project/, "projects"],
+  [/language/, "languages"],
   [/skills|technolog/, "skills"],
-  [/about|background|who is|profile|^hi$|^hello$/, "about"],
+  [/about|problem.solving|background|who is|profile|^hi$|^hello$/, "about"],
   [/experience/, "experience"],
 ];
 export function ask(q: string, last?: string): Answer {

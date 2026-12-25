@@ -40,6 +40,7 @@ import {
   education,
   experience,
   leadership,
+  sections,
 } from "@/data/portfolio";
 import Diagram from "./Workflow";
 import { Modal, Heading, Copy } from "./UI";
@@ -76,11 +77,8 @@ function Hero() {
             </em>
           </h1>
           <Role />
-          <span className="sr-only">{p.headline}</span>
-          <p>
-            {p.status} building enterprise workflows with <b>ServiceNow</b> and
-            full-stack applications with <b>Java</b>.
-          </p>
+          <div className="specialties">{p.sub}</div>
+          <p>{p.intro}</p>
           <div className="row">
             <a
               className="btn primary"
@@ -163,16 +161,19 @@ function Hero() {
         <Diagram />
       </div>
       <div className="strip">
-        {certs.map((c) => (
-          <a key={c.code} href="#certifications">
-            <BadgeCheck />
+        {(
+          [
+            [CodeXml, "Java", "and Full Stack Development", "skills"],
+            [BookOpen, "8.83", "Academic CGPA", "education"],
+            [Layers, projects.length, "Featured Projects", "projects"],
+            [GraduationCap, "B.Tech CSE", "2027", "education"],
+          ] as const
+        ).map(([Icon, value, label, id]) => (
+          <a key={label} href={"#" + id}>
+            <Icon />
             <div>
-              <strong>ServiceNow {c.code}</strong>
-              <small>
-                {c.code === "CIS-DF"
-                  ? "Data Foundations (CMDB and CSDM)"
-                  : c.title}
-              </small>
+              <strong>{value}</strong>
+              <small>{label}</small>
             </div>
           </a>
         ))}
@@ -187,7 +188,7 @@ function Certifications() {
   const [active, set] = useState<(typeof certs)[number]>();
   return (
     <section id="certifications">
-      <Heading>ServiceNow certifications</Heading>
+      <Heading>Certifications</Heading>
       <div className="three certificates">
         {certs.map((c) => (
           <article key={c.code} className="panel credential">
@@ -246,7 +247,7 @@ function Projects() {
           onChange={(e) => set(e.target.value)}
         />
       </label>
-      {!hits.length && <p role="status">No matches. Try Java or ServiceNow.</p>}
+      {!hits.length && <p role="status">No matches. Try Java or Flow Designer.</p>}
       {hits.map((x) => (
         <article className={"panel two project " + x.kind} key={x.slug}>
           <div>
@@ -315,7 +316,7 @@ function Skills() {
               key={s}
             >
               <summary>
-                {[Network, Braces, Boxes, Server, Globe, Database, Wrench].map(
+                {[Braces, Boxes, Globe, Server, Database, Wrench].map(
                   (Icon, i) => (skills[i][0] === s ? <Icon key={s} /> : null),
                 )}
                 {s}
@@ -340,11 +341,10 @@ function Skills() {
         </div>
         <div className="map">
           {[
-            "ServiceNow form",
-            "ACL checks",
-            "Custom table",
-            "Flow Designer",
-            "Assigned task",
+            "Queue update",
+            "WebSocket signal",
+            "Authorized API request",
+            "React refresh",
           ].map((x) => (
             <span key={x}>{x}</span>
           ))}
@@ -371,7 +371,7 @@ export default function Home() {
           </div>
           <div className="stats">
             {[
-              [String(certs.length), "ServiceNow certifications"],
+              ["2027", "Expected graduation"],
               ["8.83", "Academic CGPA"],
               ["2", "Featured projects"],
               ["1", "Full stack development internship"],
@@ -384,23 +384,25 @@ export default function Home() {
           </div>
         </div>
         <div className="five">
-          {[Layers, CodeXml, Workflow, Users, BookOpen].map((Icon, i) => (
-            <div key={i} className="panel">
-              <Icon />
-              {
-                [
-                  "Enterprise application development",
-                  "Full-stack development",
-                  "Workflow automation",
-                  "Leadership and collaboration",
-                  "Continuous learning",
-                ][i]
-              }
-            </div>
-          ))}
+          {[Layers, CodeXml, Network, Workflow, BookOpen, Users].map(
+            (Icon, i) => (
+              <div key={i} className="panel">
+                <Icon />
+                {
+                  [
+                    "Software Development",
+                    "Java Programming",
+                    "Full Stack Development",
+                    "Problem Solving",
+                    "Continuous Learning",
+                    "Leadership and Collaboration",
+                  ][i]
+                }
+              </div>
+            ),
+          )}
         </div>
       </section>
-      <Certifications />
       <Projects />
       <Skills />
       <section id="experience">
@@ -414,6 +416,8 @@ export default function Home() {
             </article>
           ))}
         </div>
+      </section>
+      <section id="education">
         <Heading>Education</Heading>
         <div className="timeline">
           {education.map(([title, place, date, grade]) => (
@@ -425,7 +429,10 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <Heading>Beyond the Code</Heading>
+      </section>
+      <Certifications />
+      <section id="leadership">
+        <Heading>Leadership and activities</Heading>
         <div className="three">
           {leadership.map(([n, r, t], i) => {
             const Icon = [GraduationCap, Megaphone, HeartHandshake][i];
@@ -452,7 +459,7 @@ export default function Home() {
         <div className="two">
           <div>
             <h3>Let’s work together.</h3>
-            <p>Interested in {p.targets} roles.</p>
+            <p>{p.contact}</p>
             <a className="plain" href={"mailto:" + p.email}>
               <Mail />
               {p.email}
@@ -468,6 +475,13 @@ export default function Home() {
         </div>
       </section>
       <footer>
+        <div className="row mb-6">
+          {sections.map((s) => (
+            <a key={s} href={"#" + s.toLowerCase()}>
+              {s}
+            </a>
+          ))}
+        </div>
         <Profiles />
         {p.name} · {p.location}
       </footer>

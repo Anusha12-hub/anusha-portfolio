@@ -6,13 +6,12 @@ import { Modal } from "./UI";
 const commands = ["help", ...Object.keys(answers), "theme", "clear"];
 const suggestions = [
   "Tell me about Anusha.",
-  "Which ServiceNow certifications does she hold?",
-  "What is her Java development experience?",
+  "What programming languages does she know?",
+  "What are her technical skills?",
   "Explain the QueueLess project.",
-  "Explain her ServiceNow project.",
-  "What is her current CGPA?",
-  "What internship has she completed?",
-  "What roles is she targeting?",
+  "What is her internship experience?",
+  "What projects has she developed?",
+  "What roles is she interested in?",
   "How can I contact her?",
 ];
 export default function Tools({

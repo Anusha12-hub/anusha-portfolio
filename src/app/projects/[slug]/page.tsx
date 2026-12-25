@@ -13,9 +13,9 @@ async function project({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const x = await project(props);
   return {
-    title: x.name,
+    title: x.name + " | " + x.category,
     description: x.solution,
-    openGraph: { title: x.name, description: x.solution },
+    openGraph: { title: x.name + " | " + x.category, description: x.solution },
     alternates: process.env.SITE_URL
       ? { canonical: "/projects/" + x.slug }
       : undefined,

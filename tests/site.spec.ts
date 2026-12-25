@@ -64,10 +64,14 @@ test("navigation, assistant and contact", async ({ page }) => {
   }
   await page.getByRole("searchbox").fill("java");
   await expect(page.locator(".project")).toHaveCount(1);
-  await button("Languages").click();
+  await button("Programming Languages").click();
   await expect(page.locator("details")).toHaveCount(1);
   await button("Ask Anusha").click();
-  await page.getByText("What is her current CGPA?").click();
+  await page.getByText("What programming languages does she know?").click();
+  await expect(page.locator(".chat")).toContainText("Java, SQL, JavaScript");
+  const question = page.getByLabel("Question");
+  await question.fill("What is her current CGPA?");
+  await question.press("Enter");
   await expect(page.locator(".chat")).toContainText("8.83");
   await button("Minimize").click();
   await button("Ask Anusha").click();
@@ -137,7 +141,9 @@ test("simulations and printing", async ({ page }) => {
   await page.getByText("View Resume").click();
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("nav")).toBeHidden();
-  await expect(page.getByText(/InternPe/)).toBeVisible();
+  await expect(
+    page.getByText(/Full Stack Development Intern.*InternPe/),
+  ).toBeVisible();
 });
 test("metadata, routes and keyboard", async ({ page, request }) => {
   for (const path of [
@@ -195,4 +201,75 @@ test("palette persistence and public links", async ({ page }) => {
   await page.locator(".project.campus a").first().click();
   await expect(page).toHaveURL(/lost-and-found/);
   await expect(page.getByText("Administrator", { exact: true })).toBeVisible();
+});
+
+test("engineering profile, navigation order and assistant", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const order = [
+    "home",
+    "about",
+    "projects",
+    "skills",
+    "experience",
+    "education",
+    "certifications",
+    "leadership",
+    "contact",
+  ];
+  await expect(page.locator("main > section")).toHaveCount(order.length);
+  expect(
+    await page
+      .locator("main > section")
+      .evaluateAll((ls) => ls.map((l) => l.id)),
+  ).toEqual(order);
+  await expect(page.locator("nav .links a")).toHaveText(
+    order.map((s) => s[0].toUpperCase() + s.slice(1)),
+  );
+  await expect(page.locator("#home")).toContainText(
+    "Aspiring Software Engineer",
+  );
+  await expect(page.locator("#home")).not.toContainText("ServiceNow");
+  await expect(page.locator("#experience article").first()).toContainText(
+    "InternPe",
+  );
+  await expect(page.locator("#skills summary")).toHaveCount(6);
+  await expect(page.locator("#certifications .credential")).toHaveCount(3);
+  await page.getByLabel("Ask Anusha", { exact: true }).first().click();
+  await expect(page.locator(".chat .chip")).toHaveCount(8);
+  const input = page.getByLabel("Question");
+  for (const [q, answer] of [
+    ["Tell me about Anusha", "InternPe"],
+    ["technical skills", "Java"],
+    ["ServiceNow experience", "Flow Designer"],
+    ["target roles", "Graduate Engineer Trainee"],
+    ["certifications", "CIS-DF"],
+  ]) {
+    await input.fill(q);
+    await input.press("Enter");
+    await expect(page.locator(".chat p").last()).toContainText(answer);
+  }
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Control+k");
+  const command = page.getByLabel("Command");
+  for (const [c, answer] of [
+    ["whoami", "Aspiring Software Engineer"],
+    ["java", "Spring Boot"],
+    ["servicenow", "Flow Designer"],
+    ["experience", "InternPe"],
+  ]) {
+    await command.fill(c);
+    await command.press("Enter");
+    await expect(page.locator(".chat p").last()).toContainText(answer);
+  }
+  await page.goto("/recruiter");
+  await expect(page.locator("main h3")).toHaveText([
+    "Education",
+    "Technical skills",
+    "Featured projects",
+    "Experience",
+    "Leadership",
+    "ServiceNow certifications",
+  ]);
 });

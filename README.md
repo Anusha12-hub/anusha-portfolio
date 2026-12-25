@@ -1,7 +1,7 @@
 # anusha-portfolio
-Personal portfolio of Posa Sai Anusha | ServiceNow &amp; Java Full Stack Developer
+Personal portfolio of Posa Sai Anusha | Aspiring Software Engineer
 
-A Next.js App Router portfolio for ServiceNow and Java roles. The main profile and case studies are prerendered. Client components manage workflow diagrams, search, filters, themes, the ACL and queue simulations, and the local question guide. Only the optional email route needs a server at request time. No database, analytics, paid AI, or queue backend is required.
+A Next.js App Router portfolio for software engineering, Java and full-stack roles. The main profile and case studies are prerendered. Client components manage workflow diagrams, search, filters, themes, the ACL and queue simulations, and the local question guide. Only the optional email route needs a server at request time. No database, analytics, paid AI, or queue backend is required.
 
 ## Run locally
 

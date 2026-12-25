@@ -1,9 +1,25 @@
 import { external } from "@/lib/links";
+export const sections = [
+  "Home",
+  "About",
+  "Projects",
+  "Skills",
+  "Experience",
+  "Education",
+  "Certifications",
+  "Leadership",
+  "Contact",
+];
+const headline = "Aspiring Software Engineer";
 export const profile = {
   name: "Posa Sai Anusha",
   display: "Anusha Posa",
-  headline:
-    "ServiceNow Certified Application Developer | Java Full Stack Developer",
+  headline,
+  seoTitle: "Posa Sai Anusha | Software Engineer & Java Full Stack Developer",
+  description:
+    "Explore Posa Sai Anusha's developer portfolio featuring Java, full-stack development, software engineering projects, technical skills, internship experience and professional certifications.",
+  intro:
+    "I'm a Computer Science and Engineering student passionate about software development, problem-solving and building practical digital solutions. With a strong foundation in Java, Data Structures and Algorithms, and full-stack development, I enjoy transforming ideas into functional applications while continuously exploring new technologies.",
   status: "Final-year B.Tech Computer Science and Engineering student",
   location: "Andhra Pradesh, India",
   email: "anushaposa125@gmail.com",
@@ -13,24 +29,27 @@ export const profile = {
   photo: null as string | null,
   resume: "/resume.pdf",
   summary:
-    "Final-year Computer Science and Engineering student with three ServiceNow certifications and hands-on experience developing enterprise applications using custom tables, automated workflows and role-based access controls. Strong foundation in Java, Object-Oriented Programming, Data Structures and Algorithms, and Database Management Systems, complemented by full-stack development internship experience. Passionate about building secure, scalable and efficient digital solutions.",
+    "Posa Sai Anusha is a final-year Computer Science and Engineering student at Mohan Babu University. She applies Java, object-oriented programming, data structures and algorithms to practical problems. She built QueueLess with Spring Boot, React and PostgreSQL and developed responsive web components during her full-stack internship at InternPe.",
   about: [
-    "I'm a Computer Science and Engineering student at Mohan Babu University with a strong interest in enterprise application development, workflow automation and full-stack software engineering. My experience with ServiceNow has helped me understand how structured data, secure access controls and automated workflows can solve real-world business challenges.",
-    "Alongside ServiceNow, I enjoy working with Java and modern web technologies to build practical software solutions. Through academic projects, internship experience and leadership responsibilities, I have developed a collaborative, analytical and problem-solving approach to technology.",
+    "I'm a Computer Science and Engineering student at Mohan Babu University with a strong interest in software engineering, application development and problem-solving.",
+    "My technical foundation includes Java, Object-Oriented Programming, Data Structures and Algorithms, Database Management Systems and full-stack web development. I enjoy applying these concepts to practical projects and developing applications that address real-world challenges.",
+    "Through hands-on projects, internship experience and leadership responsibilities, I have developed a collaborative and analytical approach to learning, development and continuous improvement. I am eager to explore opportunities across software engineering and modern technology domains.",
   ],
   roles: [
-    "ServiceNow Certified Application Developer",
+    headline,
     "Java Developer",
     "Full Stack Developer",
-    "Enterprise Application Developer",
-    "Workflow Automation Enthusiast",
+    "Software Development Enthusiast",
+    "Technology Problem Solver",
   ],
   targets:
-    "ServiceNow Developer, Java Developer, Associate Software Engineer and Full Stack Developer",
+    "Software Engineer, Associate Software Engineer, Java Developer, Full Stack Developer, Backend Developer, Graduate Engineer Trainee and Entry-Level Software Developer",
   interests:
-    "ServiceNow, Java, full-stack and enterprise application development, workflow automation and software engineering",
-  tag: "Building Intelligent Workflows. Engineering Impactful Solutions.",
-  sub: "From enterprise automation to full-stack innovation.",
+    "Software engineering, Java, full-stack development, backend development, problem solving, Spring Boot, React, SQL",
+  tag: "Building meaningful software. Solving real-world problems.",
+  sub: "Java | Full Stack Development | Problem Solving",
+  contact:
+    "Open to entry-level opportunities in software engineering, Java development, full-stack development and related technology domains. I'm excited to contribute, collaborate and grow while building meaningful software solutions.",
 };
 export const education = [
   [
@@ -54,14 +73,14 @@ export const education = [
 ];
 export const experience = [
   [
+    "Full Stack Development Intern",
+    "InternPe",
+    "Built responsive UI components from application requirements using HTML, CSS and JavaScript. Tested and debugged the components and tracked changes with version control.",
+  ],
+  [
     "ServiceNow Application Development",
     "Hands-on project experience",
     "Built applications with custom tables, forms and workflows. Worked with ITSM processes, Flow Designer and UI Policies. Configured role-based ACLs and applied data modeling concepts.",
-  ],
-  [
-    "Full Stack Development Intern",
-    "InternPe",
-    "Developed responsive web components with HTML, CSS and JavaScript from application requirements. Debugged and tested functionality using version control and structured development practices.",
   ],
 ];
 export const leadership = [
@@ -137,33 +156,32 @@ export const certs = (
 }));
 export const skills = [
   [
-    "ServiceNow",
-    "Certified knowledge & application experience",
-    "Application Development, Custom Tables, Flow Designer, UI Policies, Access Control Lists, ITSM, CMDB, CSDM",
+    "Programming Languages",
+    "Academic foundation and project experience",
+    "Java, SQL, JavaScript",
   ],
-  ["Languages", "Academic foundation", "Java, SQL, JavaScript"],
   [
-    "Java concepts",
+    "Core Computer Science",
     "Academic foundation",
-    "Object-Oriented Programming, Collections Framework, Exception Handling",
+    "Object-Oriented Programming, Data Structures and Algorithms, Collections Framework, Exception Handling, Database Management Systems",
   ],
   [
-    "Core computer science",
-    "Academic foundation",
-    "Data Structures and Algorithms, Database Management Systems",
-  ],
-  [
-    "Web development",
-    "Hands-on experience",
+    "Frontend Development",
+    "Internship and project experience",
     "HTML5, CSS3, Bootstrap, React.js",
   ],
   [
-    "Backend & full stack",
+    "Backend Development",
     "QueueLess project",
-    "Spring Boot, REST APIs, WebSockets, JWT, PostgreSQL",
+    "Spring Boot, REST APIs, WebSockets, JWT Authentication",
   ],
   [
-    "Tools & deployment",
+    "Database Technologies",
+    "Academic SQL and QueueLess project experience",
+    "PostgreSQL, SQL",
+  ],
+  [
+    "Developer Tools and Deployment",
     "Development tools and project experience",
     "Git, GitHub, VS Code, Docker, Vercel, Render, Neon PostgreSQL",
   ],
@@ -180,8 +198,8 @@ export const projects = [
     problem:
       "Citizens can travel to a service counter only to find a long line. A printed ticket gives little guidance on when to return.",
     solution:
-      "A full-stack virtual queue management platform designed to reduce physical waiting times and streamline citizen services through digital queue booking, real-time tracking and intelligent scheduling.",
-    tech: "Java, Spring Boot, React.js, PostgreSQL, REST APIs, WebSockets, JWT, Docker, Vercel, Render, Neon PostgreSQL",
+      "QueueLess lets visitors book a place in line and track their turn from a React interface. A Java and Spring Boot backend stores tickets in PostgreSQL, protects REST APIs with JWT authentication and signals updates over WebSockets.",
+    tech: "Java, Spring Boot, React.js, PostgreSQL, REST APIs, WebSockets, JWT Authentication, Docker, Vercel, Render, Neon PostgreSQL",
     features:
       "Digital queue booking · QR-based tickets · Real-time tracking · Intelligent scheduling · Secure authentication · Cloud-hosted deployment",
     implementation:
@@ -209,12 +227,12 @@ export const projects = [
     links: projectLinks.campusLostAndFound,
     name: "Campus Lost and Found",
     title: "Management System",
-    category: "ServiceNow Enterprise Application Development",
+    category: "Enterprise Application Development",
     image: null as string | null,
     problem:
       "Reports scattered across messages and paper logs are hard to match, assign and follow up.",
     solution:
-      "A ServiceNow application designed to organize campus lost and found requests through structured data, automated workflows, role-based access controls and efficient request status management.",
+      "This ServiceNow application organizes lost and found reports into structured records. Automated workflows route tasks and track request status, while role-based permissions control who can view or update a report.",
     tech: "ServiceNow, Flow Designer, Custom Tables, Forms, UI Policies, ACLs, CMDB, CSDM",
     features:
       "Custom tables and forms · Workflow-driven request handling · Automated task routing · Request status management · Role-based access controls · Structured service and configuration data",
